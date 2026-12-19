@@ -1,0 +1,29 @@
+name: Windows doğrulaması
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - name: Projeyi derle
+        run: dotnet build YMH219-Chatbot.sln -c Release
+      - name: Sohbet ve hata ekranlarını doğrula
+        run: dotnet run --project tests/YMH219.Chatbot.Smoke -c Release --no-build -- TestResults
+      - name: Ekran görüntülerini sakla
+        uses: actions/upload-artifact@v6
+        with:
+          name: windows-ekran-goruntuleri
+          path: TestResults/*.png
+          if-no-files-found: error
