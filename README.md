@@ -47,7 +47,15 @@ Ollama arka planda çalışır ve varsayılan HTTP adresi `http://localhost:1143
 
 ## Ekran görüntüleri
 
-Aşağıdaki görüntüler Windows üzerinde çalışan uygulamanın otomatik arayüz doğrulamasından alınacaktır. Doğrulamada HTTP katmanına kontrollü örnek yanıtlar verilir.
+Görüntüler GitHub Actions Windows doğrulamasında çalışan uygulamadan alınmıştır. Başarılı sohbet ve bağlantı kesintisi, HTTP katmanında kontrollü örnek yanıtlarla oluşturulmuştur.
+
+**İki turlu sohbet ve konuşma bağlamı**
+
+![Önceki mesajı hatırlayan asistan ve konuşma geçmişi](docs/screenshots/01-sohbet.png)
+
+**Bağlantı hatası**
+
+![Ollama bağlantı hatasında geçmiş ve girilen mesajın korunması](docs/screenshots/02-baglanti-hatasi.png)
 
 ## Kodun yapısı
 
@@ -62,7 +70,7 @@ Ollama'nın [sohbet API'sine](https://docs.ollama.com/api/chat) model adı, sist
 
 ## Doğrulama
 
-GitHub Actions Windows üzerinde projeyi derler ve kullanıcı arayüzü ile servis mantığını kontrollü HTTP yanıtları kullanarak çalıştırır. Windows üzerinde aynı doğrulamayı yerelde çalıştırmak için
+GitHub Actions Windows üzerinde projeyi derler ve kullanıcı arayüzü ile servis mantığını kontrollü HTTP yanıtları kullanarak çalıştırır. Windows üzerinde aynı doğrulama aşağıdaki komutla çalıştırılabilir. Gerçek modelle sohbet etmek için Ollama'nın çalışması ve seçilen modelin indirilmesi gerekir.
 
 ~~~powershell
 dotnet run --project tests/YMH219.Chatbot.Smoke -c Release -- TestResults
